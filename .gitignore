@@ -1,0 +1,11 @@
+node_modules
+AGENTS.md
+dist
+.DS_Store
+coverage
+.venv
+venv
+__pycache__
+.pytest_cache
+.env
+*.log
