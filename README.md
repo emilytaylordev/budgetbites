@@ -10,5 +10,7 @@ Planned scope (v0):
 
 Why: I wanted a low-friction way to log coffee/snacks/ride-shares and see where the small stuff adds up, without opening spreadsheets.
 
-Status: early scaffolding.
-
+Status: early scaffolding. Roadmap next:
+- Configurable data path via env var
+- Category aliases (e.g. "coffee"→"food:coffee")
+- Daily budget warning
