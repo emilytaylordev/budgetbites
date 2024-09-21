@@ -8,7 +8,8 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 
-LEDGER_PATH = Path.home() / ".budgetbites" / "ledger.json"
+import os
+LEDGER_PATH = Path(os.getenv("BUDGETBITES_HOME", Path.home() / ".budgetbites")) / "ledger.json"
 
 
 def _today_iso() -> str:
@@ -82,4 +83,3 @@ class Ledger:
             for r in rows:
                 w.writerow(r)
         return out_path
-
