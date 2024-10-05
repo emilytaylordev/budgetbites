@@ -11,6 +11,7 @@ def build_parser() -> argparse.ArgumentParser:
     addp.add_argument("category", type=str, help="Category, e.g. coffee")
     addp.add_argument("note", nargs="*", help="Optional note")
     addp.add_argument("--date", dest="date", help="ISO date override (YYYY-MM-DD)")
+    addp.add_argument("--tag", dest="tag", help="Optional tag, e.g. commute")
 
     listp = sub.add_parser("list", help="List recent entries and totals")
     listp.add_argument("--days", type=int, default=7, help="How many days back")
@@ -29,6 +30,8 @@ def main(argv=None):
 
     if args.cmd == "add":
         note = " ".join(args.note) if args.note else ""
+        if args.tag:
+            note = (note + f" #" + args.tag).strip()
         entry = ledger.add(amount=args.amount, category=args.category, note=note, date=args.date)
         print(f"added: {entry['date']} ${entry['amount']:.2f} {entry['category']} {entry['note']}")
     elif args.cmd == "list":
@@ -43,4 +46,3 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
-
